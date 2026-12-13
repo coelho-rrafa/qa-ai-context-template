@@ -4,6 +4,8 @@ Template para estruturar o contexto de um agente de IA que apoia QA em sistemas 
 
 A ideia é simples: em vez de pedir tudo para o agente de uma vez, você organiza o trabalho em camadas.
 
+Independente de modelo e de plataforma: funciona em qualquer agente que leia instrução e skills em Markdown, com ferramenta de gestão e de testes configurável por projeto — por exemplo Azure DevOps ou Jira, Azure Test Plans ou Zephyr.
+
 - **Instrução principal** — governança: fontes, limites, fluxo, segurança e economia de créditos.
 - **Skills por tarefa** — procedimentos especializados, carregados só quando a etapa pede.
 - **Exemplos sintéticos** — entrada e saída esperadas, sem dado real.
