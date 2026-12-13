@@ -33,7 +33,7 @@ Agente sem contexto tende a:
 qa-ai-context-template/
   README.md
   instructions/
-    muse-instructions.md
+    agent-instructions.md
   skills/
     qa-test-planner/
     api-testing/
@@ -50,7 +50,7 @@ qa-ai-context-template/
 
 ## Como usar
 
-1. Copie `instructions/muse-instructions.md` para o seu projeto e adapte as fontes.
+1. Copie `instructions/agent-instructions.md` para o seu projeto e adapte as fontes.
 2. Mantenha as skills separadas; não cole todas na instrução principal.
 3. Comece pela análise do card ou da demanda, sem pedir código ainda.
 4. Valide a saída, corrija o entendimento e só então avance para investigação, SQL ou automação.
