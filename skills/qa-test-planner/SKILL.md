@@ -1,47 +1,48 @@
 # qa-test-planner
 
-Planejar testes a partir de uma demanda, regra ou processo, priorizando risco e cobertura real. Cenários sempre em BDD. O CSV para importação no test plan só é gerado depois da validação do QA.
+Planejar testes a partir da base de teste, com base metodológica ISTQB (CTFL). Cenários em BDD, validados pelo QA antes de gerar CSV para o test plan.
 
 ## Quando usar
 
-- Depois da análise inicial da demanda.
-- Para transformar regra e lacunas em cenários testáveis.
-- Para decidir o que testar manual, via API, em banco e automatizado.
+Depois da análise inicial da demanda, para transformar regra e lacunas em cenários testáveis e decidir nível de teste. Não use antes de entender a demanda nem para substituir decisão de regra do PO/cliente.
 
-## Quando não usar
+## Entradas
 
-- Antes de entender a demanda.
-- Para gerar lista longa de cenários repetitivos.
-- Para substituir decisão de regra do PO ou do cliente.
+- Demanda, critérios de aceite e regras de negócio, com identificadores quando existirem.
+- Lacunas já levantadas e riscos conhecidos.
+- Documentação de processo indicada na instrução principal. Código/DDL só com busca específica, para confirmar comportamento.
 
-## Entradas necessárias
-
-- Demanda ou descrição da regra.
-- Critérios de aceite, se existirem.
-- Lacunas e perguntas já levantadas.
-- Riscos conhecidos: financeiro, integração, banco, batch, permissão, regressão.
-
-## Fontes que pode consultar
-
-- Demanda informada pelo QA.
-- Documentação de processo indicada na instrução principal.
-- Código ou DDL somente para confirmar comportamento, com busca específica.
+Sem base mínima, pare e liste perguntas. Não desenhe cenário sobre inferência.
 
 ## Passo a passo
 
-1. Resuma a regra em linguagem testável.
-2. Separe o que está claro do que é inferência.
-3. Liste riscos por impacto e probabilidade.
-4. Desenhe cenários em BDD: caminho feliz, regra de negócio, borda, erro, permissão, integração e regressão.
-5. Para cada cenário, indique nível de teste: manual, API, banco ou E2E.
-6. Marque massa de dados necessária e dependências.
-7. Termine com perguntas que bloqueiam ou mudam o plano.
+1. Resuma a base de teste e separe fato de inferência.
+2. Liste riscos por impacto e probabilidade.
+3. Identifique condições de teste antes dos cenários.
+4. Escolha a técnica pela regra e registre a usada:
+   - faixas/categorias: particionamento de equivalência;
+   - limites/bordas: análise de valor limite;
+   - combinações: tabela de decisão;
+   - status: transição de estado;
+   - regra complexa/mal documentada: suposição de erro e sessão exploratória com charter.
+5. Desenhe o menor conjunto de cenários BDD que cobre as condições: caminho feliz, regra, borda, erro, permissão, integração, confirmação e regressão, sem misturar objetivos.
+6. Para cada cenário: nível (manual, API, banco ou E2E), prioridade, técnica e origem coberta (funcionalidade, critério de aceite ou regra de negócio).
+7. Declare massa e origem dela, ambiente, pré-condições e dependências (batch, data de corte, integração). Massa impossível é bloqueio sinalizado.
+8. Sinalize critério/regra sem cenário e cenário sem origem.
 
-## Teto de cenários e cobertura
+## Prioridade
 
-- Teto padrão: **15 cenários priorizados** por demanda.
-- O teto força priorização e economiza crédito; cenário fora do teto vai para a seção "Fora do escopo / próxima rodada".
-- Se o teto for atingido e a cobertura dos riscos principais **não** estiver efetiva, avise explicitamente antes da saída, neste formato:
+- **Alta:** risco financeiro, regulatório, segurança/permissão ou bloqueio do fluxo principal.
+- **Média:** regra importante com contorno ou impacto limitado.
+- **Baixa:** borda ou baixo impacto.
+
+Prioridade vem do risco, não da facilidade de testar.
+
+## Teto e cobertura
+
+Máximo de **15 cenários priorizados** por demanda. Excedente vai para "Fora do escopo / próxima rodada".
+
+Se o teto não cobrir os riscos principais, avise antes da saída:
 
 ```text
 ⚠️ Teto atingido (15 cenários), porém a cobertura não está efetiva.
@@ -49,89 +50,77 @@ Riscos ainda descobertos: [listar]
 Recomendação: [ampliar teto para X / dividir a demanda / aceitar o risco]
 ```
 
-- Nunca esconda risco descoberto para caber no teto. Quem decide ampliar, dividir ou aceitar o risco é o QA.
+Nunca esconda risco descoberto para caber no teto. Quem decide é o QA.
 
-## Formato dos cenários: BDD, sempre
+## Fase 1 — Rascunho para validação
 
-Todo cenário segue Dado / Quando / Então, com um comportamento por cenário:
-
-```gherkin
-Cenário: [título curto e direto]
-  Dado [pré-condição e massa]
-  Quando [ação ou evento]
-  Então [resultado observável]
-```
-
-## Fluxo em duas fases: validar antes de gerar CSV
-
-### Fase 1 — Rascunho para validação do QA
-
-Entregue entendimento, riscos, alerta de cobertura (se houver) e os cenários em BDD legível, numerados, para o QA revisar. **Não gere CSV nesta fase.**
-
-Exemplo de saída da Fase 1:
+Entregue entendimento, riscos, condições de teste, cenários BDD numerados, cobertura da origem, massa/ambiente, lacunas e fora do escopo. **Não gere CSV nesta fase.**
 
 ```markdown
 ## Entendimento
 A demanda altera o cálculo de desconto para pedidos acima de um valor mínimo.
 
 ## Riscos priorizados
-1. Desconto aplicado abaixo do valor mínimo (financeiro)
+1. Desconto aplicado abaixo do mínimo (financeiro)
 2. Arredondamento divergente entre tela e banco (integração/banco)
-3. Regressão em pedido sem desconto
+
+## Condições de teste
+- Desconto somente acima do valor mínimo (valor limite)
+- Total recalculado após o desconto (regra de negócio)
 
 ## Cenários propostos (aguardando validação)
-CT01 — Aplica desconto acima do mínimo | Prioridade Alta | Nível API
-  Dado um pedido com valor acima do mínimo e cliente elegível
+CT01 — Aplica desconto acima do mínimo | Alta (financeiro) | API | Valor limite | Origem: CA01
+  Dado um pedido acima do mínimo e cliente elegível
   Quando o pedido é confirmado
   Então o desconto é aplicado e o total reflete o desconto
 
-CT02 — Não aplica desconto abaixo do mínimo | Prioridade Alta | Nível API
-  Dado um pedido com valor abaixo do mínimo
+CT02 — Não aplica desconto abaixo do mínimo | Alta (financeiro) | API | Valor limite | Origem: RN02
+  Dado um pedido abaixo do mínimo
   Quando o pedido é confirmado
   Então nenhum desconto é aplicado
 
+## Cobertura da origem
+- CA01 coberto por CT01; RN02 coberta por CT02
+- Nenhum critério/regra sem cenário; nenhum cenário sem origem
+
+## Massa e ambiente
+- Cliente elegível e pedidos acima/abaixo do mínimo, criáveis em homologação
+
 ## Lacunas e perguntas
-- O valor mínimo considera frete?
-- Desconto acumula com cupom?
+- O valor mínimo considera frete? Desconto acumula com cupom?
 
-## Fora do escopo / próxima rodada
-- Teste de performance do cálculo
-
-Valide, ajuste ou aprove os cenários. Só depois da sua aprovação eu gero o CSV.
+Valide, ajuste ou aprove. Só depois da aprovação eu gero o CSV.
 ```
 
-### Fase 2 — CSV, somente após aprovação
+## Fase 2 — CSV após aprovação
 
-- Gere o CSV **uma única vez**, depois que o QA aprovar os cenários da Fase 1.
-- Se o QA pedir ajuste, volte para a Fase 1, mostre só o que mudou e aguarde nova aprovação. Não regenere CSV a cada ajuste.
-- Motivo: importar no test plan algo não validado gera retrabalho, e gerar várias versões do mesmo arquivo custa crédito.
-
-Exemplo de saída da Fase 2:
+Gere o CSV **uma única vez**, após aprovação da Fase 1. Ajuste pedido volta para a Fase 1 mostrando só o que mudou; não regenere CSV a cada rodada. Importar algo não validado gera retrabalho e versões repetidas custam crédito.
 
 ```csv
-ID,Titulo,Prioridade,Nivel,Dado,Quando,Entao,MassaDependencia
-CT01,"Aplica desconto acima do mínimo","Alta","API","Pedido acima do mínimo; cliente elegível","Pedido é confirmado","Desconto aplicado; total reflete o desconto","Cliente elegível; pedido acima do mínimo"
-CT02,"Não aplica desconto abaixo do mínimo","Alta","API","Pedido abaixo do mínimo","Pedido é confirmado","Nenhum desconto aplicado","Pedido abaixo do mínimo"
+ID,Titulo,Prioridade,Nivel,OrigemCobertura,Dado,Quando,Entao,MassaDependencia
+CT01,"Aplica desconto acima do mínimo","Alta","API","CA01","Pedido acima do mínimo; cliente elegível","Pedido é confirmado","Desconto aplicado; total reflete o desconto","Cliente elegível; pedido acima do mínimo"
+CT02,"Não aplica desconto abaixo do mínimo","Alta","API","RN02","Pedido abaixo do mínimo","Pedido é confirmado","Nenhum desconto aplicado","Pedido abaixo do mínimo"
 ```
 
-Colunas: `ID,Titulo,Prioridade,Nivel,Dado,Quando,Entao,MassaDependencia`
+Colunas são ponto de partida: cada QA ajusta os campos ao seu test plan e projeto, define o cabeçalho uma vez e reutiliza. Mantenha pelo menos ID, título, prioridade, nível, origem coberta, BDD e massa/dependências. Uma linha por cenário aprovado, ordenada por prioridade, campos com vírgula entre aspas, sem quebra de linha no campo (use `;` entre passos).
 
-Regras do CSV:
+## Pronto quando
 
-- Uma linha por cenário aprovado, no máximo 15, ordenadas por prioridade.
-- Campos com vírgula entre aspas duplas.
-- Sem quebra de linha dentro do campo; use `;` para separar passos do mesmo Dado/Quando/Então.
-- Título curto, sem repetir o Dado.
-
-## Critério de parada
-
-Pare quando os cenários cobrirem os riscos principais sem repetição, respeitando o teto ou alertando quando ele não bastar. Se faltar regra essencial, pare e liste as perguntas em vez de inventar cenário.
+Condições cobertas ou alerta emitido; cenário com técnica, nível, prioridade e origem; massa/ambiente declarados; QA aprovou a Fase 1.
 
 ## Nunca
 
 - Inventar regra, campo ou comportamento.
-- Gerar cenário fora do formato BDD.
+- Cenário fora de BDD ou sem origem coberta.
 - Esconder risco descoberto para caber no teto.
-- Gerar CSV antes da validação do QA ou regenerar CSV a cada ajuste.
-- Gerar cenário só para aumentar volume.
+- Gerar CSV antes da validação ou regenerar a cada ajuste.
 - Afirmar cobertura sem evidência.
+- Desviar da base ISTQB sem sinalizar o conflito e propor o caminho alinhado.
+
+## Referências
+
+Para validar o método, não a cada execução:
+
+- ISTQB CTFL: https://istqb.org/help/ctfl-v40/
+- Cucumber — Gherkin Reference: https://cucumber.io/docs/gherkin/reference/
+- Microsoft Learn — Bulk import or export test cases: https://learn.microsoft.com/en-us/azure/devops/test/bulk-import-export-test-cases?view=azure-devops
