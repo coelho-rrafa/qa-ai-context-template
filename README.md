@@ -35,17 +35,16 @@ qa-ai-context-template/
   instructions/
     agent-instructions.md
   skills/
+    qa-card-review/
     qa-test-planner/
     api-testing/
     playwright-e2e-testing/
   examples/
-    fictional-user-story.md
-    card-analysis-output.md
-    test-plan-output.md
-  docs/
-    workflow.md
-    context-sources.md
-    credit-saving-rules.md
+    README.md
+    01-pronto-para-planejar/
+    02-pronto-com-ressalvas/
+    03-nao-pronto/
+    04-teto-de-cenarios-atingido/
 ```
 
 ## Como usar
@@ -56,9 +55,16 @@ qa-ai-context-template/
 4. Valide a saída, corrija o entendimento e só então avance para investigação, SQL ou automação.
 5. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
 
-## Exemplo
+## Exemplos
 
-A pasta `examples/` traz uma user story fictícia e as saídas esperadas de análise e plano de teste. Todos os dados são sintéticos.
+A pasta [`examples/`](examples/README.md) traz quatro exemplos **separados**, todos sobre o mesmo caso fictício de desconto e com dados sintéticos. Cada um mostra um fluxo completo, do card ao veredito:
+
+- [`01-pronto-para-planejar/`](examples/01-pronto-para-planejar/) — veredito **pronto para planejar**: card completo, análise sem lacunas e plano de teste.
+- [`02-pronto-com-ressalvas/`](examples/02-pronto-com-ressalvas/) — veredito **pronto com ressalvas**: parte clara planejada e lacuna registrada como cenário pendente, nunca presumido.
+- [`03-nao-pronto/`](examples/03-nao-pronto/) — veredito **não pronto**: card vago devolvido com perguntas, sem plano de teste.
+- [`04-teto-de-cenarios-atingido/`](examples/04-teto-de-cenarios-atingido/) — teto de 15 cenários atingido sem cobrir todos os riscos: alerta de cobertura não efetiva e decisão pendente do QA.
+
+Todos os dados dos exemplos são sintéticos: nenhum dado real, credencial ou material interno.
 
 ## Limites
 
