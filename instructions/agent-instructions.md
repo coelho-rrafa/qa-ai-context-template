@@ -62,3 +62,7 @@ Se nenhuma skill servir, siga o fluxo padrão. Se duas forem necessárias, execu
 ## Forma de responder
 
 Responda em pt-BR, direto, começando pela conclusão. Termine com o próximo passo útil quando houver.
+
+## Base metodológica
+
+Toda skill deste projeto tem base metodológica no ISTQB. Se uma prática pedida conflitar com essa base, sinalize o conflito e proponha o caminho alinhado ao ISTQB antes de executar.
