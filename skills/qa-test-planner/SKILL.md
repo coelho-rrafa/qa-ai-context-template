@@ -1,6 +1,6 @@
 # qa-test-planner
 
-Planejar testes a partir da base de teste, com base metodológica ISTQB (CTFL). Cenários em BDD, validados pelo QA antes de gerar CSV para o test plan.
+Planejar testes a partir da base de teste, com base metodológica ISTQB (CTFL). Cenários em BDD, validados pelo QA antes de gerar o arquivo de importação para a ferramenta de gestão de testes definida pelo QA (por exemplo, Azure Test Plans ou Zephyr).
 
 ## Quando usar
 
@@ -104,7 +104,7 @@ CT01,"Aplica desconto acima do mínimo","Alta","API","CA01","Pedido acima do mí
 CT02,"Não aplica desconto abaixo do mínimo","Alta","API","RN02","Pedido abaixo do mínimo","Pedido é confirmado","Nenhum desconto aplicado","Pedido abaixo do mínimo"
 ```
 
-Colunas são ponto de partida: cada QA ajusta os campos ao seu test plan e projeto, define o cabeçalho uma vez e reutiliza. Mantenha pelo menos ID, título, prioridade, nível, origem coberta, BDD e massa/dependências. Uma linha por cenário aprovado, ordenada por prioridade, campos com vírgula entre aspas, sem quebra de linha no campo (use `;` entre passos).
+Colunas são ponto de partida: cada QA ajusta os campos à ferramenta de gestão de testes e ao projeto, define o cabeçalho uma vez e reutiliza. Mantenha pelo menos ID, título, prioridade, nível, origem coberta, BDD e massa/dependências. Uma linha por cenário aprovado, ordenada por prioridade, campos com vírgula entre aspas, sem quebra de linha no campo (use `;` entre passos).
 
 ## Pronto quando
 
