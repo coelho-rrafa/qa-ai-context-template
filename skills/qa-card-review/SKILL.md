@@ -1,0 +1,113 @@
+# qa-card-review
+
+Analisar escrita e testabilidade do card antes do planejamento, com base ISTQB (CTFL): teste estático e revisão da base de teste. Roda antes da `qa-test-planner`, somente leitura.
+
+## Entradas
+
+Card informado pelo QA, lido no Azure DevOps em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso ao Azure, trabalhe com o conteúdo que o QA colar ou anexar. Contexto do processo só quando o QA indicar. Conteúdo parcial: diga o que falta, não analise de memória.
+
+## Verificar
+
+1. **Objetivo e regra:** problema, resultado esperado, exceções, limites e erro claros e sem ambiguidade?
+2. **Critérios de aceite:** mensuráveis e testáveis, com aprovador identificado? "Funcionar corretamente" e "ser rápido" não são testáveis.
+3. **Atual versus novo:** comportamento atual, novo e transição/migração descritos quando houver mudança?
+4. **Impacto:** áreas, integrações, relatórios, batch e dados históricos afetados mapeados?
+5. **Não funcional:** performance, volume, segurança/permissão, acessibilidade e disponibilidade com esperado definido ou "não se aplica" registrado?
+6. **Insumos e dependências:** massa, ambiente, integração, permissão, batch/data, outro card/squad/entrega externa indicados, com responsável?
+7. **Consistência e escopo:** título, descrição, regra e critérios alinhados? Fora do escopo explícito? Regras independentes demais pedindo fatiamento?
+8. **Risco:** financeiro, regulatório, segurança/permissão ou fluxo principal envolvido?
+
+## Veredito
+
+Um dos três, com justificativa em uma frase:
+
+- **Pronto para planejar:** insumos suficientes; lacunas menores como perguntas.
+- **Pronto com ressalvas:** planeja a parte clara; lacunas podem mudar cenários. Use também para recomendar fatiamento.
+- **Não pronto:** lacunas inviabilizam desenvolvimento ou teste confiável. Liste o que falta e para quem perguntar.
+
+Nunca aprove por otimismo. Dúvida que muda regra, cálculo, integração ou critério é bloqueio até resposta.
+
+## Saída
+
+```markdown
+## Resumo do card
+[2 a 4 linhas: o que o card pede, para quem e qual resultado esperado, nas palavras do card]
+
+## Veredito
+[Pronto para planejar | Pronto com ressalvas | Não pronto] — [justificativa]
+
+## O que está claro
+- [regra/critério testável]
+
+## Lacunas e dúvidas
+| # | Lacuna/dúvida | Impacto | Perguntar para |
+|---|---|---|---|
+| 1 | [o que falta] | [bloqueia ou muda cenário] | [PO/cliente/time] |
+
+## Critérios não testáveis
+- "[trecho]" — por que não é testável e como ficaria testável
+
+## Riscos e áreas impactadas
+- [risco/área e por quê]
+
+## Próximo passo
+[planejar com qa-test-planner | aguardar respostas | devolver card com perguntas]
+```
+
+Exemplo:
+
+```markdown
+## Resumo do card
+O card pede desconto para pedidos acima de um valor mínimo, sem definir base de cálculo nem acúmulo com cupom.
+
+## Veredito
+Não pronto — o critério de desconto não define a base de cálculo.
+
+## Lacunas e dúvidas
+| # | Lacuna/dúvida | Impacto | Perguntar para |
+|---|---|---|---|
+| 1 | Valor mínimo considera frete? | Muda regra e cenários | PO |
+| 2 | Desconto acumula com cupom? | Muda cálculo e massa | PO/cliente |
+
+## Critérios não testáveis
+- "Aplicar desconto corretamente" — sem valor, base nem resultado observável.
+  Testável: "Pedido acima de X recebe Y% sobre o subtotal, sem frete."
+
+## Próximo passo
+Devolver card com as perguntas 1 e 2 antes de planejar.
+```
+
+## Passagem para a qa-test-planner
+
+Se o veredito for "Pronto para planejar" ou "Pronto com ressalvas", termine com o bloco que o planner consome. "Não pronto" não alimenta o planner.
+
+```markdown
+## Entrada para qa-test-planner
+- Veredito: [...]
+- Base de teste: [demanda resumida, sem perder limite, exceção ou erro]
+- Funcionalidade: [nome/identificador]
+- Critérios de aceite testáveis: [CA01: ...; CA02: ...]
+- Regras de negócio: [RN01: ...; RN02: ...]
+- Lacunas abertas: [pergunta + impacto, ou "nenhuma"]
+- Riscos iniciais: [risco + por quê]
+- Áreas impactadas: [funcionalidades, integrações, relatórios, batch, dados]
+- Massa/ambiente/dependências: [o que já se sabe]
+- Fora do escopo: [o que não entra]
+```
+
+Critério/regra sem identificador recebe provisório (CA01, RN01). Lacuna aberta viaja com impacto e nunca vira regra definida no planner.
+
+## Nunca
+
+- Inventar regra para preencher lacuna.
+- Desenhar cenário; isso é papel da `qa-test-planner`.
+- Alterar card, critério ou regra sem pedido explícito do QA.
+- Esconder dúvida bloqueante para o card parecer pronto.
+- Desviar da base ISTQB sem sinalizar o conflito e propor o caminho alinhado.
+
+## Referências
+
+Para validar o método, não a cada execução:
+
+- ISTQB CTFL: https://istqb.org/help/ctfl-v40/
+- Microsoft Learn — Azure Boards, fluxo ágil e critérios de aceite: https://learn.microsoft.com/ca-es/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops-2019
