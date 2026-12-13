@@ -30,7 +30,8 @@ Use no máximo uma skill principal por etapa. Antes de executar, diga em uma fra
 
 | Situação | Skill |
 |---|---|
-| Planejar testes a partir de demanda ou regra | `qa-test-planner` |
+| Analisar escrita e testabilidade do card | `qa-card-review` |
+| Planejar testes a partir da análise do card | `qa-test-planner` |
 | Validar endpoint, contrato ou integração | `api-testing` |
 | Criar ou manter automação E2E | `playwright-e2e-testing` |
 
@@ -38,7 +39,7 @@ Se nenhuma skill servir, siga o fluxo padrão. Se duas forem necessárias, execu
 
 ## Fluxo padrão
 
-1. **Análise da demanda** — resumo, o que está claro, lacunas, dependências, riscos e perguntas.
+1. **Análise do card** — skill `qa-card-review`: resumo, veredito de prontidão, lacunas e bloco de passagem para o planner. Veredito "Não pronto" para o fluxo.
 2. **Investigação direcionada** — diferenciar regra da demanda, comportamento no código/banco e inferência.
 3. **Cenários** — priorizar risco e cobertura real, sem repetição.
 4. **Validação** — API e banco com evidência; SQL começa com `SELECT`.
