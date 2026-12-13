@@ -4,7 +4,7 @@ Analisar escrita e testabilidade do card antes do planejamento, com base ISTQB (
 
 ## Entradas
 
-Card informado pelo QA, lido no Azure DevOps em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso ao Azure, trabalhe com o conteúdo que o QA colar ou anexar. Contexto do processo só quando o QA indicar. Conteúdo parcial: diga o que falta, não analise de memória.
+Card informado pelo QA, lido na ferramenta de gestão definida pelo QA (por exemplo, Azure DevOps ou Jira) em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso à ferramenta, trabalhe com o conteúdo que o QA colar ou anexar. A plataforma é configuração do projeto, não regra desta skill. Contexto do processo só quando o QA indicar. Conteúdo parcial: diga o que falta, não analise de memória.
 
 ## Verificar
 
@@ -110,4 +110,4 @@ Critério/regra sem identificador recebe provisório (CA01, RN01). Lacuna aberta
 Para validar o método, não a cada execução:
 
 - ISTQB CTFL: https://istqb.org/help/ctfl-v40/
-- Microsoft Learn — Azure Boards, fluxo ágil e critérios de aceite: https://learn.microsoft.com/ca-es/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops-2019
+- Microsoft Learn — Azure Boards, fluxo ágil e critérios de aceite (exemplo de plataforma): https://learn.microsoft.com/ca-es/azure/devops/boards/work-items/guidance/agile-process-workflow?view=azure-devops-2019
