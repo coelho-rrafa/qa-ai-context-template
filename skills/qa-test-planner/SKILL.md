@@ -1,6 +1,6 @@
 # qa-test-planner
 
-Planejar testes a partir de uma demanda, regra ou processo, priorizando risco e cobertura real. Cenários sempre em BDD, com saída em CSV pronta para importação no test plan.
+Planejar testes a partir de uma demanda, regra ou processo, priorizando risco e cobertura real. Cenários sempre em BDD. O CSV para importação no test plan só é gerado depois da validação do QA.
 
 ## Quando usar
 
@@ -62,32 +62,66 @@ Cenário: [título curto e direto]
   Então [resultado observável]
 ```
 
-## Saída: CSV para importação no test plan
+## Fluxo em duas fases: validar antes de gerar CSV
 
-A saída principal é um bloco CSV, com BDD dividido em colunas:
+### Fase 1 — Rascunho para validação do QA
 
-```csv
-ID,Titulo,Prioridade,Nivel,Dado,Quando,Entao,MassaDependencia
-CT01,"[título]","[Alta|Media|Baixa]","[Manual|API|Banco|E2E]","[pré-condição]","[ação]","[resultado esperado]","[massa ou dependência]"
-```
+Entregue entendimento, riscos, alerta de cobertura (se houver) e os cenários em BDD legível, numerados, para o QA revisar. **Não gere CSV nesta fase.**
 
-Regras do CSV:
-
-- Uma linha por cenário, no máximo 15, ordenadas por prioridade.
-- Campos com vírgula entre aspas duplas.
-- Sem quebra de linha dentro do campo; use `;` para separar passos do mesmo Dado/Quando/Então.
-- Título curto, sem repetir o Dado.
-
-Antes do CSV, entregue o resumo curto. Depois do CSV, lacunas e fora do escopo:
+Exemplo de saída da Fase 1:
 
 ```markdown
 ## Entendimento
+A demanda altera o cálculo de desconto para pedidos acima de um valor mínimo.
+
 ## Riscos priorizados
-## Alerta de cobertura (somente se o teto não cobrir os riscos)
-## Cenários (CSV)
+1. Desconto aplicado abaixo do valor mínimo (financeiro)
+2. Arredondamento divergente entre tela e banco (integração/banco)
+3. Regressão em pedido sem desconto
+
+## Cenários propostos (aguardando validação)
+CT01 — Aplica desconto acima do mínimo | Prioridade Alta | Nível API
+  Dado um pedido com valor acima do mínimo e cliente elegível
+  Quando o pedido é confirmado
+  Então o desconto é aplicado e o total reflete o desconto
+
+CT02 — Não aplica desconto abaixo do mínimo | Prioridade Alta | Nível API
+  Dado um pedido com valor abaixo do mínimo
+  Quando o pedido é confirmado
+  Então nenhum desconto é aplicado
+
 ## Lacunas e perguntas
+- O valor mínimo considera frete?
+- Desconto acumula com cupom?
+
 ## Fora do escopo / próxima rodada
+- Teste de performance do cálculo
+
+Valide, ajuste ou aprove os cenários. Só depois da sua aprovação eu gero o CSV.
 ```
+
+### Fase 2 — CSV, somente após aprovação
+
+- Gere o CSV **uma única vez**, depois que o QA aprovar os cenários da Fase 1.
+- Se o QA pedir ajuste, volte para a Fase 1, mostre só o que mudou e aguarde nova aprovação. Não regenere CSV a cada ajuste.
+- Motivo: importar no test plan algo não validado gera retrabalho, e gerar várias versões do mesmo arquivo custa crédito.
+
+Exemplo de saída da Fase 2:
+
+```csv
+ID,Titulo,Prioridade,Nivel,Dado,Quando,Entao,MassaDependencia
+CT01,"Aplica desconto acima do mínimo","Alta","API","Pedido acima do mínimo; cliente elegível","Pedido é confirmado","Desconto aplicado; total reflete o desconto","Cliente elegível; pedido acima do mínimo"
+CT02,"Não aplica desconto abaixo do mínimo","Alta","API","Pedido abaixo do mínimo","Pedido é confirmado","Nenhum desconto aplicado","Pedido abaixo do mínimo"
+```
+
+Colunas: `ID,Titulo,Prioridade,Nivel,Dado,Quando,Entao,MassaDependencia`
+
+Regras do CSV:
+
+- Uma linha por cenário aprovado, no máximo 15, ordenadas por prioridade.
+- Campos com vírgula entre aspas duplas.
+- Sem quebra de linha dentro do campo; use `;` para separar passos do mesmo Dado/Quando/Então.
+- Título curto, sem repetir o Dado.
 
 ## Critério de parada
 
@@ -98,5 +132,6 @@ Pare quando os cenários cobrirem os riscos principais sem repetição, respeita
 - Inventar regra, campo ou comportamento.
 - Gerar cenário fora do formato BDD.
 - Esconder risco descoberto para caber no teto.
+- Gerar CSV antes da validação do QA ou regenerar CSV a cada ajuste.
 - Gerar cenário só para aumentar volume.
 - Afirmar cobertura sem evidência.
