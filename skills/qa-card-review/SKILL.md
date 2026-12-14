@@ -97,6 +97,27 @@ Se o veredito for "Pronto para planejar" ou "Pronto com ressalvas", termine com 
 
 Critério/regra sem identificador recebe provisório (CA01, RN01). Lacuna aberta viaja com impacto e nunca vira regra definida no planner.
 
+## Reanálise por delta
+
+Quando o card já tiver sido analisado e comentários forem alterados, não refaça a análise do zero. Reaproveite a análise anterior, de preferência na mesma sessão, e leia somente comentários novos/alterados e anexos necessários.
+
+Entregue em tabela curta, uma linha por pergunta ou lacuna da primeira análise:
+
+| Pergunta/lacuna original | Status | Evidência | Aprovador | Impacto | Próxima ação |
+|---|---|---|---|---|---|
+| [pergunta] | Respondida, parcialmente respondida ou ainda em aberto | [comentário/anexo que responde, quando houver] | [quem aprovou, se explícito] | [efeito no veredito/planejamento] | [dono e ação, se aberta] |
+
+Depois da tabela:
+
+- Perguntas novas surgidas dos comentários alterados, se houver.
+- O que continua válido e o que ficou inválido da análise anterior.
+- Novo veredito, com justificativa em uma frase.
+- Se estiver pronto ou pronto com ressalvas, bloco atualizado “Entrada para qa-test-planner”, marcando o que mudou.
+
+Comentário ambíguo, sem aprovador ou que não responda diretamente à pergunta não fecha lacuna: marque como parcialmente respondida ou ainda em aberto. Não invente resposta.
+
+Mensagem ao PO somente quando o QA pedir, usando o resultado da reanálise, curta e direta, para revisão antes de qualquer envio. Não enviar automaticamente.
+
 ## Nunca
 
 - Inventar regra para preencher lacuna.
