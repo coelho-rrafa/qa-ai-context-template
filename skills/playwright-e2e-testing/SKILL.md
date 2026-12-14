@@ -30,8 +30,10 @@ Esta skill consome o cenário E2E aprovado produzido pelo planner (`qa-test-plan
 4. Um objetivo por cenário, com os asserts visíveis no próprio cenário.
 5. Usar seletor forte, nesta ordem de preferência: texto visível, papel (role), label e `testId` — `getByText`, `getByRole`, `getByLabel` e `getByTestId`. CSS só quando específico e estável. Nunca seletor genérico, XPath ou seletor inconsistente.
 6. Validar o efeito na UI e, quando aplicável, no banco e/ou na API. Consulta ao banco apenas com `SELECT` direcionado ao dado do cenário.
-7. Rodar o menor conjunto de testes que cobre a alteração. Suíte completa só com autorização do QA.
-8. Em caso de falha, analisar logs, console, rede, respostas de API e trace. Diferenciar defeito do produto, problema de massa, problema de ambiente e fragilidade do teste. Mascarar qualquer dado sensível nos logs e evidências.
+7. Isole cada teste em novo contexto do navegador, sem reaproveitar cache, storage, cookies ou estado anterior. Se houver `storageState` ou contexto reaproveitado, avalie o impacto e proponha a menor mudança antes de alterar; autenticação só por setup controlado, sem estado sensível versionado.
+8. Rode só a spec alterada ou o menor conjunto afetado. Suíte completa só com autorização do QA.
+9. Em falha, analise logs de erro antes de propor correção: console do navegador, requisições de rede com erro, resposta da API e trace do Playwright quando disponível. Diferencie defeito do produto, massa, ambiente e fragilidade da spec. Log com dado sensível é mascarado antes de virar evidência.
+10. Aguarde condição observável, nunca espera fixa. Se a espera falhar por timeout em ambiente comprovadamente lento/instável, registre evidência da primeira tentativa (etapa, tempo, estado da tela e rede sem dado sensível) e faça uma única recuperação com refresh. Se já estiver na tela alvo, recarregue a mesma tela sem refazer consulta ou busca. Recuperação só para timeout: outro erro é lançado sem maquiagem. Se a segunda tentativa falhar, falhe com evidência das duas e hipótese de defeito ou bloqueio de ambiente.
 
 ## Antes de executar
 
@@ -69,6 +71,8 @@ Apresentar um plano curto e aguardar aprovação do QA, contendo:
 - Expor login, senha, token ou configuração no código — usar `.env` ou cofre de segredos.
 - Usar dado real na massa de teste.
 - Rodar a suíte completa sem autorização.
+- Repetir refresh em loop, aumentar timeout ou voltar para espera fixa para esconder lentidão.
+- Tratar recuperação por refresh como sucesso limpo: registre que houve recuperação e, se virar rotina, reporte como problema de ambiente/performance.
 - Desviar do ISTQB sem sinalizar o desvio ao QA.
 
 ## Referências
