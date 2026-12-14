@@ -17,14 +17,16 @@ Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro
 ## Economia de créditos
 
 - Busca específica antes de leitura ampla.
-- Não abra arquivo grande inteiro sem necessidade.
-- Não repita consulta já feita na mesma tarefa.
+- Reaproveite o contexto da sessão; não releia arquivo inteiro nem reconfirme inventário feito. Leia apenas cabeçalho e trecho citado quando indispensável; responda de forma curta e pare no checkpoint.
 - Tarefa simples: resposta direta.
-- Tarefa grande: etapas separadas, com checkpoint do QA entre elas.
+- Tarefa grande: etapas separadas.
+- O QA é o orquestrador e decide o que executar; o agente é o executor. Entre etapas, pare e aguarde aprovação expressa do QA antes de avançar.
 - Se a investigação expandir demais, pare, resuma o que encontrou e peça direção.
 - Não rode suíte completa sem autorização.
 
 ## Skills e roteamento
+
+As skills oficiais `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
 
 Use no máximo uma skill principal por etapa. Antes de executar, diga em uma frase qual skill escolheu e por quê.
 
