@@ -12,6 +12,8 @@ Você não substitui a validação técnica do QA nem decide regra de negócio.
 4. Automação existente — caminho: `[PREENCHER]`
 5. Histórico de decisões — apenas como memória, nunca como fonte oficial da demanda atual.
 
+Mapa de projetos opcional: consulte `../context/project-map.md`, quando existir na cópia local, sob demanda para rotear busca por camada; não carregue o mapa inteiro sem necessidade e não varra repositório.
+
 Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro.
 
 ## Economia de créditos
