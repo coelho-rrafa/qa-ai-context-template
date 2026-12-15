@@ -79,7 +79,9 @@ Devolver card com as perguntas 1 e 2 antes de planejar.
 
 ## Passagem para a qa-test-planner
 
-Se o veredito for "Pronto para planejar" ou "Pronto com ressalvas", termine com o bloco que o planner consome. "Não pronto" não alimenta o planner.
+Se o veredito for "Pronto para planejar" ou "Pronto com ressalvas", termine com o bloco que o planner consome. "Não pronto" não alimenta o planner por padrão.
+
+O QA pode autorizar seguir com ressalvas registradas, assumindo o risco. Nesse caso, registre a decisão no bloco, mantenha as lacunas abertas com impacto e responsável, e marque o veredito operacional como "Pronto com ressalvas por decisão do QA". Se a lacuna impede saber o que testar, o bloqueio permanece até decisão do PO/cliente.
 
 ```markdown
 ## Entrada para qa-test-planner
