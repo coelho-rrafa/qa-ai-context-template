@@ -10,7 +10,8 @@ Depois da análise inicial da demanda, para transformar regra e lacunas em cená
 
 Entrada padrão é o bloco "Entrada para qa-test-planner" gerado pela `qa-card-review`, com veredito, base de teste, funcionalidade, critérios e regras identificados, lacunas abertas, riscos iniciais, massa/ambiente/dependências e fora do escopo.
 
-- Se o veredito for "Não pronto", não planeje. Devolva para a análise do card.
+- Se o veredito for "Não pronto" sem decisão expressa do QA, não planeje. Devolva para a análise do card.
+- Se houver decisão expressa do QA de seguir com ressalvas, planeje somente a parte clara. Cenário dependente de lacuna fica pendente, com lacuna de origem e sem resultado esperado inventado.
 - Lacuna aberta não é regra definida: cenário que depende dela fica marcado ou fora do escopo.
 - Sem o bloco da `qa-card-review`, exija demanda, critérios e regras com identificadores, lacunas e riscos. Documentação de processo só a indicada na instrução principal; código/DDL só com busca específica, para confirmar comportamento.
 
