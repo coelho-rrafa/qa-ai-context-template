@@ -6,7 +6,7 @@ A ideia é simples: em vez de pedir tudo para o agente de uma vez, você organiz
 
 Independente de modelo e de plataforma: funciona em qualquer agente que leia instrução e skills em Markdown, com ferramenta de gestão e de testes configurável por projeto — por exemplo Azure DevOps ou Jira, Azure Test Plans ou Zephyr.
 
-- **Instrução principal** — governança: fontes, limites, fluxo, segurança e economia de créditos.
+- **Instrução principal** — governança: fontes, contrato de execução, limites, fluxo, segurança e economia de créditos.
 - **Skills por tarefa** — procedimentos especializados, carregados só quando a etapa pede.
 - **Exemplos sintéticos** — entrada e saída esperadas, sem dado real.
 - **Checkpoint humano** — o QA valida cada etapa antes da próxima.
@@ -54,11 +54,12 @@ qa-ai-context-template/
 ## Como usar
 
 1. Copie `instructions/agent-instructions.md` para o seu projeto e adapte as fontes.
-2. Copie `context/project-map.example.md` para `context/project-map.md` na sua cópia local e preencha com os projetos reais; mapa interno não deve ser publicado em repositório público.
-3. Mantenha as skills separadas; não cole todas na instrução principal.
-4. Comece pela análise do card ou da demanda, sem pedir código ainda.
-5. Valide a saída, corrija o entendimento e só então avance para investigação, SQL ou automação.
-6. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
+2. Defina qual arquivo de instrução o agente realmente consome. Cópias de referência devem ser balanceadas quando regra relevante mudar.
+3. Copie `context/project-map.example.md` para `context/project-map.md` na sua cópia local e preencha com os projetos reais; mapa interno não deve ser publicado em repositório público.
+4. Mantenha as skills separadas; não cole todas na instrução principal.
+5. Comece pela análise do card ou da demanda, sem pedir código ainda.
+6. Valide a saída, corrija o entendimento e só então avance para investigação, SQL ou automação.
+7. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
 
 ## Exemplos
 
