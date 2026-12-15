@@ -26,6 +26,16 @@ Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro
 - Se a investigação expandir demais, pare, resuma o que encontrou e peça direção.
 - Não rode suíte completa sem autorização.
 
+## Contrato de execução
+
+- Defina qual arquivo de instrução o agente realmente consome. Cópias de referência devem ser balanceadas quando regra relevante mudar; em divergência, vale a fonte consumida e a divergência deve ser sinalizada.
+- Somente leitura por padrão. Alterar código, card, banco, branch ou ambiente só com aprovação expressa do QA e escopo nomeado.
+- Trabalhe somente nos arquivos, projetos e fontes indicados para a etapa. Se precisar expandir escopo, pare e peça direção antes.
+- Separe fato, inferência e evidência faltante. Diga o que a fonte prova, o que só sugere e o que falta confirmar.
+- Validação mínima e segura: rode só o menor teste/consulta necessário. Se houver efeito colateral ou risco, pare e avise antes.
+- Em sessão nova, considere somente o prompt e as fontes indicadas. Não invente plano, decisão ou contexto anterior.
+- Ao parar no checkpoint, entregue: arquivos alterados, diff resumido, validação/evidência, riscos/pendências e próximo passo aguardando aprovação.
+
 ## Skills e roteamento
 
 As skills oficiais `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
