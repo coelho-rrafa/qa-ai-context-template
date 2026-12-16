@@ -57,7 +57,7 @@ qa-ai-context-template/
 1. Copie `instructions/agent-instructions.md` para o seu projeto e adapte as fontes.
 2. Defina qual arquivo de instrução o agente realmente consome. Cópias de referência devem ser balanceadas quando regra relevante mudar.
 3. Copie `context/project-map.example.md` para `context/project-map.md` na sua cópia local e preencha com os projetos reais; mapa interno não deve ser publicado em repositório público.
-4. Mantenha as skills separadas; não cole todas na instrução principal.
+4. Mantenha as skills separadas; não cole todas na instrução principal. Coloque-as em local que o agente realmente descubra na sessão — por exemplo `.github/skills/` no workspace ou `~/.copilot/skills/` no perfil do usuário, conforme a ferramenta. Referenciar uma pasta na instrução principal não garante descoberta. Preserve uma única fonte de manutenção, sem cópias divergentes, e valide em sessão nova pelo catálogo de skills da ferramenta antes de gastar crédito.
 5. Se a US ainda vai passar por refinamento, comece pela `qa-refinement-dor`: leitura de dev novo sem contexto de produto, DoR com evidência e critérios mensuráveis propostos.
 6. Depois do refinamento, siga para análise do card ou da demanda, sem pedir código ainda.
 7. Peça pelo objetivo, sem precisar nomear a skill. Valide a saída quando houver decisão, risco ou ambiguidade; em tarefa clara, avance direto para investigação, SQL ou automação conforme o pedido.
