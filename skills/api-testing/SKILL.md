@@ -2,6 +2,10 @@
 
 Use esta skill para validar APIs com Playwright e TypeScript, com validação completa do retorno: status sozinho não é sucesso.
 
+## Quando usar / Quando não usar
+
+Use para validar endpoint, contrato, integração ou efeito em banco a partir de cenário aprovado ou demanda clara. Não use para descobrir regra sem contrato/fonte aprovada. Não use como substituto de teste E2E quando o objetivo é validar a jornada na interface.
+
 ## Base e escopo
 
 - Base: ISTQB CTFL — níveis de teste, tipos de teste, técnicas de desenho de teste e rastreabilidade entre cenário, origem (requisito/card), resultado e evidência.
