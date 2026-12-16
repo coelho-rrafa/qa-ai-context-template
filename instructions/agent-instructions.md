@@ -22,7 +22,7 @@ Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro
 - Reaproveite o contexto da sessão; não releia arquivo inteiro nem reconfirme inventário feito. Leia apenas cabeçalho e trecho citado quando indispensável; responda de forma curta.
 - Tarefa simples: resposta direta.
 - Tarefa grande: etapas separadas.
-- O QA é o orquestrador e decide o que executar; o agente é o executor. Entre etapas, pare e aguarde aprovação expressa do QA antes de avançar.
+- O QA é o orquestrador e decide o que executar; o agente é o executor. Checkpoint não é parada obrigatória em toda etapa: pare quando houver decisão do QA, risco, ambiguidade relevante, efeito colateral, expansão de escopo ou custo que precise de aprovação. Em tarefa clara e de baixo risco, siga até entregar o resultado pedido.
 - Se a investigação expandir demais, pare, resuma o que encontrou e peça direção.
 - Não rode suíte completa sem autorização.
 
@@ -34,7 +34,7 @@ Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro
 - Separe fato, inferência e evidência faltante. Diga o que a fonte prova, o que só sugere e o que falta confirmar.
 - Validação mínima e segura: rode só o menor teste/consulta necessário. Se houver efeito colateral ou risco, pare e avise antes.
 - Em sessão nova, considere somente o prompt e as fontes indicadas. Não invente plano, decisão ou contexto anterior.
-- Ao parar no checkpoint, entregue: arquivos alterados, diff resumido, validação/evidência, riscos/pendências e próximo passo aguardando aprovação.
+- Quando parar para decisão do QA, entregue: o que foi feito, evidência, riscos/pendências, decisão necessária e próximo passo. Se houve alteração, inclua arquivos alterados e diff resumido.
 
 ## Complexidade da tarefa
 
