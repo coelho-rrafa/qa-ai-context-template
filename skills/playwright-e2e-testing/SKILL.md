@@ -4,6 +4,10 @@ Implementar testes end-to-end (E2E) com Playwright e TypeScript, com base no IST
 
 Esta skill consome o cenário E2E aprovado produzido pelo planner (`qa-test-planner`). Ela não redefine o cenário nem decide sozinha o que vira E2E.
 
+## Quando usar / Quando não usar
+
+Use para criar ou manter automação E2E Playwright/TypeScript de cenário aprovado, repetitivo, fluxo core ou complexo manualmente. Não use para validar contrato de API isolado; isso é `api-testing`. Não automatize cenário ainda instável ou sem critério claro.
+
 ## Quando vira E2E
 
 - Quem define se um cenário vira E2E é o QA. O agente apenas sugere, apresentando os critérios abaixo.
