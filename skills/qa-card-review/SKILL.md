@@ -2,6 +2,10 @@
 
 Analisar escrita e testabilidade do card antes do planejamento, com base ISTQB (CTFL): teste estático e revisão da base de teste. Roda antes da `qa-test-planner`, somente leitura.
 
+## Quando usar / Quando não usar
+
+Use depois do refinamento, antes do planejamento, para analisar escrita, regra e testabilidade do card. Não use para preparar refinamento/DoR; nessa etapa use `qa-refinement-dor`. Não use para desenhar cenários; isso é `qa-test-planner`.
+
 ## Entradas
 
 Card informado pelo QA, lido na ferramenta de gestão definida pelo QA (por exemplo, Azure DevOps ou Jira) em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso à ferramenta, trabalhe com o conteúdo que o QA colar ou anexar. A plataforma é configuração do projeto, não regra desta skill. Contexto do processo só quando o QA indicar. Conteúdo parcial: diga o que falta, não analise de memória.
