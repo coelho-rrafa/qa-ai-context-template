@@ -9,9 +9,9 @@ Analisar uma US antes do refinamento para responder: **um dev novo, sem contexto
 
 Base metodológica: ISTQB (CTFL), teste estático e revisão da base de teste. A skill traduz negócio para o time técnico e identifica pontos a confirmar com evidência; não decide regra, não aprova DoR pelo time e não substitui PO, dev ou QA.
 
-## Quando usar
+## Quando usar / Quando não usar
 
-Antes ou durante o refinamento, quando a US ainda pode ser corrigida. Depois do refinamento, use `qa-card-review` para decidir se dá para planejar teste.
+Use antes ou durante o refinamento, quando a US ainda pode ser complementada e o time precisa verificar prontidão para desenvolver pelo DoR. Não use depois do refinamento para planejar teste; nessa etapa use `qa-card-review` e depois `qa-test-planner`. Não use para decidir regra pelo PO ou aprovar a US pelo time.
 
 ## Entradas
 
