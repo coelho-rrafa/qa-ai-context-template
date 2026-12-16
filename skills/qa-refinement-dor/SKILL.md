@@ -1,6 +1,6 @@
 ---
 name: qa-refinement-dor
-description: Analisar US antes do refinamento com olhar de dev novo sem contexto de produto, usando o DoR do time como régua de evidência para traduzir negócio em comportamento técnico testável e identificar pontos a confirmar sem presumir regra.
+description: Verificar prontidão de US para desenvolver pelo DoR, antes/durante o refinamento ou em auditoria/reanálise de US já refinada, com olhar de dev novo sem contexto de produto, critérios mensuráveis, evidência de card/comentários/anexos/child items e veredito pronta, pronta com acompanhamento ou a complementar.
 ---
 
 # qa-refinement-dor
@@ -11,14 +11,42 @@ Base metodológica: ISTQB (CTFL), teste estático e revisão da base de teste. A
 
 ## Quando usar / Quando não usar
 
-Use antes ou durante o refinamento, quando a US ainda pode ser complementada e o time precisa verificar prontidão para desenvolver pelo DoR. Não use depois do refinamento para planejar teste; nessa etapa use `qa-card-review` e depois `qa-test-planner`. Não use para decidir regra pelo PO ou aprovar a US pelo time.
+Use antes ou durante o refinamento, quando a US ainda pode ser complementada e o time precisa verificar prontidão para desenvolver pelo DoR. Também serve para auditar/reanalisar US já refinada ou em andamento: avalie a evidência registrada hoje e sinalize o que teria sido ponto a confirmar no refinamento; combinado em reunião sem registro não conta como evidência.
+
+Não use para planejar teste; nessa etapa use `qa-card-review` e depois `qa-test-planner`. Não use para decidir regra pelo PO ou aprovar a US pelo time.
+
+Fronteira com `qa-card-review`: esta skill responde se a US está pronta para desenvolver pelo DoR; `qa-card-review` responde se o card está claro o bastante para planejar teste. “Analisar US” sozinho é ambíguo: use o contexto do pedido; se houver DoR, prontidão ou veredito, use esta skill; se houver entendimento para teste, use `qa-card-review`; se não der para decidir, pergunte antes de executar.
 
 ## Entradas
 
 - US/card na ferramenta definida pelo time ou conteúdo colado/anexado.
 - DoR oficial do time, como fonte configurável. Sem DoR informado, use os itens mínimos desta skill e sinalize que são provisórios.
 - Contexto de produto/sistema somente quando indicado. Conhecimento do QA não é aprovação do PO.
-- Comentários/anexos somente os necessários. Leitura parcial deve ser sinalizada.
+- Comentários, anexos e child items relacionados que possam conter decisão, regra, critério, integração, dependência ou resposta técnica. Leitura parcial deve ser sinalizada.
+
+## Maleabilidade
+
+A skill deve ajudar o refinamento, não travar a US por formalidade. Informação não precisa estar perfeita ou precisa em todos os detalhes para a US avançar.
+
+- Aceite evidência vinda do card, comentários, anexos, child items, wiki ou contexto indicado, desde que a fonte seja citada.
+- Diferencie ponto que muda regra/cálculo/integração/critério de detalhe menor que pode ser acompanhado durante o desenvolvimento.
+- Detalhe menor, redação imperfeita ou informação parcial com dono e impacto conhecidos não impedem veredito pronta com acompanhamento.
+- Quando houver interpretação provável, registre como inferência com confiança e ponto a confirmar, sem tratar como regra aprovada.
+- Priorize poucas perguntas importantes. Não gere lista longa de perguntas só para completar checklist.
+- Só marque a complementar quando faltar informação que impede entender o problema, a regra central, o impacto principal ou como saber que terminou certo.
+
+## Evidência, anexos e child items
+
+- Anexo listado não é evidência lida. Só conte como evidência o conteúdo efetivamente lido, com fonte citada.
+- Se a ferramenta listar anexos sem retornar o conteúdo, sinalize “anexo não lido”, diga qual é, por que ele importa para a análise e o que precisa ser fornecido manualmente.
+- Não preencha lacuna de anexo não lido com inferência apresentada como fato; inferência vai marcada, com confiança e ponto a confirmar.
+- Além do card principal, comentários e anexos necessários, liste e leia os child items relacionados que possam conter decisão, regra, critério, integração, dependência ou resposta técnica. Não é só task: qualquer child pode carregar a resposta.
+- Priorize child com comentário relevante, status relevante, título ligado ao tema ou referência explícita no card pai. Não leia todos indiscriminadamente quando forem muitos.
+- Em reanálise/auditoria de US já refinada, child items são fonte obrigatória de evidência: muita resposta nasce durante o desenvolvimento e fica registrada neles.
+- Cite a fonte de cada evidência: card pai, comentário, anexo ou child.
+- Divergência entre card pai, anexos e child é conflito sinalizado, sem escolha automática.
+- Se a ferramenta não retornar child ou conteúdo, sinalize a limitação e o impacto, como no anexo não lido.
+- Ao reanalisar o mesmo card após ajuste, entregue um delta curto contra a análise anterior: o que se manteve, o que mudou e se o veredito mudou.
 
 ## Olhar crítico
 
