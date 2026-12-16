@@ -9,7 +9,7 @@ Independente de modelo e de plataforma: funciona em qualquer agente que leia ins
 - **Instrução principal** — governança: fontes, contrato de execução, limites, fluxo, segurança e economia de créditos.
 - **Skills por tarefa** — procedimentos especializados, carregados só quando a etapa pede.
 - **Exemplos sintéticos** — entrada e saída esperadas, sem dado real.
-- **Checkpoint humano** — o QA valida cada etapa antes da próxima.
+- **Checkpoint humano quando importa** — o QA decide em pontos de risco, ambiguidade ou aprovação; tarefa clara não precisa parar em toda etapa.
 
 ## Problema
 
@@ -26,8 +26,8 @@ Agente sem contexto tende a:
 1. Uma instrução principal curta e robusta, que funciona como roteador.
 2. Skills separadas por tarefa, uma por etapa.
 3. Fontes consultadas sob demanda, em ordem definida.
-4. Fluxo em etapas: análise, investigação, cenários, validação e automação.
-5. Critério de parada claro em cada skill.
+4. Skills disponíveis para o dia a dia, escolhidas pelo objetivo do pedido: refinamento, análise, investigação, cenários, validação e automação.
+5. Ordem de referência sem fluxo obrigatório: o QA pode pedir uma etapa isolada, pular etapas ou combinar apoios.
 
 ## Estrutura
 
@@ -39,6 +39,7 @@ qa-ai-context-template/
   context/
     project-map.example.md
   skills/
+    qa-refinement-dor/
     qa-card-review/
     qa-test-planner/
     api-testing/
@@ -57,9 +58,10 @@ qa-ai-context-template/
 2. Defina qual arquivo de instrução o agente realmente consome. Cópias de referência devem ser balanceadas quando regra relevante mudar.
 3. Copie `context/project-map.example.md` para `context/project-map.md` na sua cópia local e preencha com os projetos reais; mapa interno não deve ser publicado em repositório público.
 4. Mantenha as skills separadas; não cole todas na instrução principal.
-5. Comece pela análise do card ou da demanda, sem pedir código ainda.
-6. Valide a saída, corrija o entendimento e só então avance para investigação, SQL ou automação.
-7. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
+5. Se a US ainda vai passar por refinamento, comece pela `qa-refinement-dor`: leitura de dev novo sem contexto de produto, DoR com evidência e critérios mensuráveis propostos.
+6. Depois do refinamento, siga para análise do card ou da demanda, sem pedir código ainda.
+7. Peça pelo objetivo, sem precisar nomear a skill. Valide a saída quando houver decisão, risco ou ambiguidade; em tarefa clara, avance direto para investigação, SQL ou automação conforme o pedido.
+8. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
 
 ## Exemplos
 
