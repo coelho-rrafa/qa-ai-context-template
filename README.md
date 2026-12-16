@@ -6,81 +6,75 @@ A ideia é simples: em vez de pedir tudo para o agente de uma vez, você organiz
 
 Independente de modelo e de plataforma: funciona em qualquer agente que leia instrução e skills em Markdown, com ferramenta de gestão e de testes configurável por projeto — por exemplo Azure DevOps ou Jira, Azure Test Plans ou Zephyr.
 
-- **Instrução principal** — governança: fontes, contrato de execução, limites, fluxo, segurança e economia de créditos.
-- **Skills por tarefa** — procedimentos especializados, carregados só quando a etapa pede.
-- **Exemplos sintéticos** — entrada e saída esperadas, sem dado real.
-- **Checkpoint humano quando importa** — o QA decide em pontos de risco, ambiguidade ou aprovação; tarefa clara não precisa parar em toda etapa.
-
-## Problema
-
-Agente sem contexto tende a:
-
-- explorar o repositório inteiro para responder algo pontual;
-- inventar regra de negócio quando a informação não está na fonte;
-- gerar cenário repetitivo e pouco útil;
-- rodar suíte completa sem necessidade;
-- consumir crédito com contexto e saída longos demais.
-
 ## Proposta
 
-1. Uma instrução principal curta e robusta, que funciona como roteador.
-2. Skills separadas por tarefa, uma por etapa.
-3. Fontes consultadas sob demanda, em ordem definida.
-4. Skills disponíveis para o dia a dia, escolhidas pelo objetivo do pedido: refinamento, análise, investigação, cenários, validação e automação.
-5. Ordem de referência sem fluxo obrigatório: o QA pode pedir uma etapa isolada, pular etapas ou combinar apoios.
+- **Instrução principal** — governança: fontes, contrato de execução, limites, fluxo, segurança e economia.
+- **Skills por tarefa** — procedimentos especializados, carregados só quando a etapa pede.
+- **Exemplos sintéticos** — entrada e saída esperadas, sem dado real.
+- **Checkpoint humano quando importa** — o QA decide em pontos de risco, ambiguidade ou aprovação; tarefas rotineiras seguem sem interromper.
+
+Cada skill cobre uma etapa: refinar requisito, revisar card, construir contexto de sistema a partir de fluxo e regra observados, planejar testes, testar API e automatizar E2E. O agente carrega só a skill da etapa atual, o que economiza contexto e reduz resposta genérica.
 
 ## Estrutura
 
 ```text
 qa-ai-context-template/
-  README.md
-  instructions/
-    agent-instructions.md
-  context/
-    project-map.example.md
-  skills/
-    qa-refinement-dor/
-    qa-card-review/
-    qa-test-planner/
-    api-testing/
-    playwright-e2e-testing/
-  examples/
-    README.md
-    01-pronto-para-planejar/
-    02-pronto-com-ressalvas/
-    03-nao-pronto/
-    04-teto-de-cenarios-atingido/
+├── context/
+│   ├── product-context-template.md
+│   └── system-context-template.md
+├── evals/
+│   ├── README.md
+│   ├── qa-refinement-dor.md
+│   ├── qa-card-review.md
+│   ├── qa-test-planner.md
+│   ├── api-testing.md
+│   ├── playwright-e2e-testing.md
+│   └── qa-system-context-builder.md
+├── examples/
+│   └── synthetic-example.md
+├── instructions/
+│   └── agent-instructions.md
+├── skills/
+│   ├── qa-refinement-dor/
+│   │   └── SKILL.md
+│   ├── qa-card-review/
+│   │   └── SKILL.md
+│   ├── qa-system-context-builder/
+│   │   └── SKILL.md
+│   ├── qa-test-planner/
+│   │   └── SKILL.md
+│   ├── api-testing/
+│   │   └── SKILL.md
+│   └── playwright-e2e-testing/
+│       └── SKILL.md
+└── README.md
 ```
 
 ## Como usar
 
-1. Copie `instructions/agent-instructions.md` para o seu projeto e adapte as fontes.
-2. Defina qual arquivo de instrução o agente realmente consome. Cópias de referência devem ser balanceadas quando regra relevante mudar.
-3. Copie `context/project-map.example.md` para `context/project-map.md` na sua cópia local e preencha com os projetos reais; mapa interno não deve ser publicado em repositório público.
-4. Mantenha as skills separadas; não cole todas na instrução principal. Coloque-as em local que o agente realmente descubra na sessão — por exemplo `.github/skills/` no workspace ou `~/.copilot/skills/` no perfil do usuário, conforme a ferramenta. Referenciar uma pasta na instrução principal não garante descoberta. Preserve uma única fonte de manutenção, sem cópias divergentes, e valide em sessão nova pelo catálogo de skills da ferramenta antes de gastar crédito.
-5. Se a US ainda vai passar por refinamento, comece pela `qa-refinement-dor`: leitura de dev novo sem contexto de produto, DoR com evidência e critérios mensuráveis propostos.
-6. Depois do refinamento, siga para análise do card ou da demanda, sem pedir código ainda.
-7. Peça pelo objetivo, sem precisar nomear a skill. Valide a saída quando houver decisão, risco ou ambiguidade; em tarefa clara, avance direto para investigação, SQL ou automação conforme o pedido.
-8. Registre o custo de cada etapa e ajuste o contexto quando houver desperdício.
+1. Copie `instructions/agent-instructions.md` como instrução principal do agente.
+2. Copie as skills de `skills/` para o local que sua ferramenta reconhece.
+3. Preencha os templates de `context/` com o contexto do seu produto e sistema — localmente, sem commitar dado interno.
+4. Configure as ferramentas do projeto nos pontos marcados com `[PREENCHER]`.
+5. Comece pela etapa que você precisa: o agente roteia para a skill certa.
+6. Use exemplos sintéticos para calibrar formato e tom antes de usar com material real.
+7. Quando precisar entender o sistema, documente o fluxo e a regra observada por fatia, com fonte, confiança, limite e status. Observado não é aprovado: comportamento visto em código, DDL ou testes não vira regra oficial sem validação.
+8. Registre custo e ganho de tempo de forma simples, para decidir onde a IA realmente ajuda.
 
-## Exemplos
+## Princípios
 
-A pasta [`examples/`](examples/README.md) traz quatro exemplos **separados**, todos sobre o mesmo caso fictício de desconto e com dados sintéticos. Cada um mostra um fluxo completo, do card ao veredito:
+- **Evidência antes de opinião** — toda afirmação aponta a fonte.
+- **Desconhecido é resposta válida** — melhor declarar lacuna do que inventar.
+- **Economia de contexto** — carregar só o necessário para a etapa.
+- **Sem dado interno no template** — contexto real fica no ambiente do time, não no repositório público.
+- **Humano decide** — o agente prepara, organiza e sinaliza; aprovação é do QA.
 
-- [`01-pronto-para-planejar/`](examples/01-pronto-para-planejar/) — veredito **pronto para planejar**: card completo, análise sem lacunas e plano de teste.
-- [`02-pronto-com-ressalvas/`](examples/02-pronto-com-ressalvas/) — veredito **pronto com ressalvas**: parte clara planejada e lacuna registrada como cenário pendente, nunca presumido.
-- [`03-nao-pronto/`](examples/03-nao-pronto/) — veredito **não pronto**: card vago devolvido com perguntas, sem plano de teste.
-- [`04-teto-de-cenarios-atingido/`](examples/04-teto-de-cenarios-atingido/) — teto de 15 cenários atingido sem cobrir todos os riscos: alerta de cobertura não efetiva e decisão pendente do QA.
+## O que não é
 
-Todos os dados dos exemplos são sintéticos: nenhum dado real, credencial ou material interno.
+- Não é framework de automação.
+- Não substitui refinamento, análise de risco nem decisão de release.
+- Não contém regra de negócio de nenhum produto real.
 
-## Limites
+## Licença
 
-- Não substitui a validação técnica do QA.
-- Não decide regra de negócio pelo PO ou pelo cliente.
-- Não deve receber dado real, credencial ou material interno em projeto público.
-- Não afirma teste executado sem evidência.
-
-## Autor
-
-Rafael Coelho — QA Sênior | Automação • APIs • Banco de Dados • IA
+Uso livre para estudo e adaptação. Se adaptar para seu time, remova qualquer dado interno antes de compartilhar.
