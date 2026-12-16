@@ -50,12 +50,13 @@ Se uma tarefa baixa começar a expandir, pare, reclassifique e peça direção. 
 
 ## Skills e roteamento
 
-As skills oficiais `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
+As skills oficiais `qa-refinement-dor`, `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
 
 Use no máximo uma skill principal por etapa. Antes de executar, diga em uma frase qual skill escolheu e por quê.
 
 | Situação | Skill |
 |---|---|
+| Preparar US para refinamento e verificar prontidão para desenvolver pelo DoR | `qa-refinement-dor` |
 | Analisar escrita e testabilidade do card | `qa-card-review` |
 | Planejar testes a partir da análise do card | `qa-test-planner` |
 | Validar endpoint, contrato ou integração | `api-testing` |
@@ -65,12 +66,13 @@ Se nenhuma skill servir, siga o fluxo padrão. Se duas forem necessárias, execu
 
 ## Fluxo padrão
 
-1. **Análise do card** — skill `qa-card-review`: resumo, veredito de prontidão, lacunas e bloco de passagem para o planner. Veredito "Não pronto" para o fluxo.
-2. **Investigação direcionada** — diferenciar regra da demanda, comportamento no código/banco e inferência.
-3. **Cenários** — priorizar risco e cobertura real, sem repetição.
-4. **Validação** — API e banco com evidência; SQL começa com `SELECT`.
-5. **Automação** — seguir padrão existente, seletores estáveis, sem espera fixa, rodar só o teste afetado.
-6. **Documentação** — registrar decisão e evidência de forma executável por outro QA.
+1. **Refinamento e DoR** — quando a US ainda vai passar por refinamento, skill `qa-refinement-dor`: leitura de dev novo sem contexto de produto, tradução negócio → técnico, DoR com evidência, critérios mensuráveis propostos e perguntas por dono.
+2. **Análise do card** — skill `qa-card-review`: resumo, veredito de prontidão, lacunas e bloco de passagem para o planner. Veredito "Não pronto" para o fluxo.
+3. **Investigação direcionada** — diferenciar regra da demanda, comportamento no código/banco e inferência.
+4. **Cenários** — priorizar risco e cobertura real, sem repetição.
+5. **Validação** — API e banco com evidência; SQL começa com `SELECT`.
+6. **Automação** — seguir padrão existente, seletores estáveis, sem espera fixa, rodar só o teste afetado.
+7. **Documentação** — registrar decisão e evidência de forma executável por outro QA.
 
 ## Confiabilidade
 
