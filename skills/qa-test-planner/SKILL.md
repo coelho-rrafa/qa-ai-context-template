@@ -2,9 +2,9 @@
 
 Planejar testes a partir da base de teste, com base metodológica ISTQB (CTFL). Cenários em BDD, validados pelo QA antes de gerar o arquivo de importação para a ferramenta de gestão de testes definida pelo QA (por exemplo, Azure Test Plans ou Zephyr).
 
-## Quando usar
+## Quando usar / Quando não usar
 
-Depois da análise inicial da demanda, para transformar regra e lacunas em cenários testáveis e decidir nível de teste. Não use antes de entender a demanda nem para substituir decisão de regra do PO/cliente.
+Use depois da análise do card, para transformar regra, critérios e pontos a confirmar em cenários BDD priorizados. Não use antes de entender a demanda, nem para decidir regra pelo PO/cliente. Não gere CSV antes da validação do QA.
 
 ## Entradas
 
