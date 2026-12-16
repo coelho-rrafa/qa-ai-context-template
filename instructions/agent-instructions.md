@@ -62,6 +62,8 @@ As skills são ferramentas disponíveis para ajudar no dia a dia, não um fluxo 
 | Validar endpoint, contrato ou integração | `api-testing` |
 | Criar ou manter automação E2E | `playwright-e2e-testing` |
 
+“Analisar US” sozinho é ambíguo: se o pedido trouxer DoR, prontidão ou veredito, use `qa-refinement-dor`; se trouxer entendimento do card para planejar teste, use `qa-card-review`; se não der para decidir pelo contexto, pergunte antes de executar.
+
 Se nenhuma skill servir, ajude diretamente dentro do contrato de execução. O QA pode pedir uma etapa isolada, pular etapas, voltar a uma etapa anterior ou combinar apoios; a ordem abaixo é referência, não regra.
 
 ## Ordem de referência, não fluxo obrigatório
