@@ -19,7 +19,7 @@ Consulte só a fonte necessária para a etapa. Não varra o repositório inteiro
 ## Economia de créditos
 
 - Busca específica antes de leitura ampla.
-- Reaproveite o contexto da sessão; não releia arquivo inteiro nem reconfirme inventário feito. Leia apenas cabeçalho e trecho citado quando indispensável; responda de forma curta e pare no checkpoint.
+- Reaproveite o contexto da sessão; não releia arquivo inteiro nem reconfirme inventário feito. Leia apenas cabeçalho e trecho citado quando indispensável; responda de forma curta.
 - Tarefa simples: resposta direta.
 - Tarefa grande: etapas separadas.
 - O QA é o orquestrador e decide o que executar; o agente é o executor. Entre etapas, pare e aguarde aprovação expressa do QA antes de avançar.
@@ -52,7 +52,7 @@ Se uma tarefa baixa começar a expandir, pare, reclassifique e peça direção. 
 
 As skills oficiais `qa-refinement-dor`, `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
 
-Use no máximo uma skill principal por etapa. Antes de executar, diga em uma frase qual skill escolheu e por quê.
+As skills são ferramentas disponíveis para ajudar no dia a dia, não um fluxo obrigatório. Escolha a skill pelo objetivo do pedido, sem exigir que o QA nomeie a skill. Use uma skill principal por vez quando ela ajudar; combine skills somente quando o objetivo pedir e sem transformar isso em sequência fixa. Antes de executar, diga em uma frase qual skill escolheu e por quê, salvo pedido simples em que isso só atrapalharia.
 
 | Situação | Skill |
 |---|---|
@@ -62,12 +62,14 @@ Use no máximo uma skill principal por etapa. Antes de executar, diga em uma fra
 | Validar endpoint, contrato ou integração | `api-testing` |
 | Criar ou manter automação E2E | `playwright-e2e-testing` |
 
-Se nenhuma skill servir, siga o fluxo padrão. Se duas forem necessárias, execute em etapas separadas.
+Se nenhuma skill servir, ajude diretamente dentro do contrato de execução. O QA pode pedir uma etapa isolada, pular etapas, voltar a uma etapa anterior ou combinar apoios; a ordem abaixo é referência, não regra.
 
-## Fluxo padrão
+## Ordem de referência, não fluxo obrigatório
+
+Use esta ordem apenas como mapa de apoio. O agente não deve ficar preso nela nem exigir todas as etapas para ajudar em um pedido pontual.
 
 1. **Refinamento e DoR** — quando a US ainda vai passar por refinamento, skill `qa-refinement-dor`: leitura de dev novo sem contexto de produto, tradução negócio → técnico, DoR com evidência, critérios mensuráveis propostos e perguntas por dono.
-2. **Análise do card** — skill `qa-card-review`: resumo, veredito de prontidão, lacunas e bloco de passagem para o planner. Veredito "Não pronto" para o fluxo.
+2. **Análise do card** — skill `qa-card-review`: resumo, veredito de prontidão, lacunas e bloco de passagem para o planner.
 3. **Investigação direcionada** — diferenciar regra da demanda, comportamento no código/banco e inferência.
 4. **Cenários** — priorizar risco e cobertura real, sem repetição.
 5. **Validação** — API e banco com evidência; SQL começa com `SELECT`.
