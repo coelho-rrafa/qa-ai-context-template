@@ -50,14 +50,14 @@ Se uma tarefa baixa começar a expandir, pare, reclassifique e peça direção. 
 
 ## Skills e roteamento
 
-As skills oficiais `qa-refinement-dor`, `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` são as da pasta `skills/` deste template. Cópias fora dessa pasta não são rota, salvo ordem expressa do QA.
+As skills oficiais `qa-refinement-dor`, `qa-card-review`, `qa-test-planner`, `api-testing` e `playwright-e2e-testing` devem ficar em local que o agente realmente descubra na sessão — por exemplo `.github/skills/` no workspace ou `~/.copilot/skills/` no perfil do usuário, conforme a ferramenta. Referenciar uma pasta nesta instrução não garante descoberta. Preserve uma única fonte de manutenção, sem cópias divergentes; cópia fora da fonte oficial não é rota, salvo ordem expressa do QA. Se uma skill não aparecer no catálogo da sessão, sinalize limitação de descoberta em vez de simular que ela foi carregada.
 
 As skills são ferramentas disponíveis para ajudar no dia a dia, não um fluxo obrigatório. Escolha a skill pelo objetivo do pedido, sem exigir que o QA nomeie a skill. Use uma skill principal por vez quando ela ajudar; combine skills somente quando o objetivo pedir e sem transformar isso em sequência fixa. Antes de executar, diga em uma frase qual skill escolheu e por quê, salvo pedido simples em que isso só atrapalharia.
 
 | Situação | Skill |
 |---|---|
-| Preparar US para refinamento e verificar prontidão para desenvolver pelo DoR | `qa-refinement-dor` |
-| Analisar escrita e testabilidade do card | `qa-card-review` |
+| Preparar US para refinamento, verificar prontidão para desenvolver pelo DoR ou auditar/reanalisar US já refinada | `qa-refinement-dor` |
+| Analisar escrita e testabilidade do card para planejar teste | `qa-card-review` |
 | Planejar testes a partir da análise do card | `qa-test-planner` |
 | Validar endpoint, contrato ou integração | `api-testing` |
 | Criar ou manter automação E2E | `playwright-e2e-testing` |
