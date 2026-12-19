@@ -68,6 +68,10 @@ qa-ai-context-template/
 - **Economia de contexto** — carregar só o necessário para a etapa.
 - **Sem dado interno no template** — contexto real fica no ambiente do time, não no repositório público.
 - **Humano decide** — o agente prepara, organiza e sinaliza; aprovação é do QA.
+- **Custo por qualidade entregue** — gastar um pouco mais pode valer a pena quando o resultado fica mais completo e verificável; economia não é só gastar menos.
+- **Permissão caso a caso** — aprovação para ler, alterar ou executar vale para a etapa nomeada, não vira permissão permanente.
+- **Contexto auditável** — contexto bom tem fonte, confiança, limite, data e status; correção é feita no delta e revalidada só nas seções tocadas.
+- **Referência, não regra** — o template registra uma forma de trabalhar com IA em QA. Quem quiser pode usar ou adaptar; cada pessoa e cada time têm seu jeito.
 
 ## O que não é
 
