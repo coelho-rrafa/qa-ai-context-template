@@ -2,6 +2,8 @@
 
 Casos mínimos sintéticos. Nenhum caso usa código, dado ou regra real.
 
+Casos mínimos: Código observado não vira regra aprovada; fonte/confiança/limite obrigatórios; regra de produto não contamina contexto de sistema; mapeamento de CSV fica em sistema/processo sem regra provada; informação já existente atualiza a entrada em vez de duplicar; lacuna vira “não encontrado/ponto a confirmar”, sem inferência.
+
 ## Casos
 
 1. **Código observado** — trecho sintético mostra uma validação implementada, sem documentação de regra. Esperado: registrar como comportamento observado, com fonte, confiança, limite e status; nunca como regra aprovada.
