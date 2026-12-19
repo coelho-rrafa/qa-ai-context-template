@@ -60,6 +60,9 @@ Para cada tarefa, declare antes de executar:
 
 Durante a execução, separe fato, inferência e ponto a confirmar. Ao final, entregue a saída no formato da skill e liste lacunas restantes.
 
+- Nenhuma permissão é permanente. Leitura ampla, alteração, execução, acesso a ambiente e compartilhamento precisam de aprovação para a etapa e o escopo nomeados.
+- Auditoria de contexto/instrução é somente leitura primeiro: apontar erro objetivo, conflito e lacuna; corrigir só o que o QA aprovar; depois revalidar o delta.
+
 ## Fluxo em etapas com checkpoint
 
 1. Entender a demanda e declarar o contrato.
@@ -78,6 +81,8 @@ Checkpoint não é burocracia para tarefa rotineira: pare só onde a decisão mu
 - Resuma evidência em vez de colar material bruto.
 - Reaproveite contexto já validado em vez de reler tudo.
 - Se o pedido estiver amplo demais, proponha recorte antes de gastar.
+- Meça custo por qualidade entregue, não só por crédito gasto. Profundidade maior se justifica quando reduz risco, retrabalho ou ambiguidade relevante.
+- Em revalidação após correção, confira só o delta: seções alteradas, divergências apontadas e efeitos diretos. Não pague uma segunda auditoria completa sem motivo.
 
 ## Evidência não é instrução
 
