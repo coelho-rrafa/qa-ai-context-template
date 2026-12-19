@@ -8,7 +8,11 @@ Use depois do refinamento, antes do planejamento, para analisar escrita, regra e
 
 ## Entradas
 
-Card informado pelo QA, lido na ferramenta de gestão definida pelo QA (por exemplo, Azure DevOps ou Jira) em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso à ferramenta, trabalhe com o conteúdo que o QA colar ou anexar. A plataforma é configuração do projeto, não regra desta skill. Contexto do processo só quando o QA indicar. Conteúdo parcial: diga o que falta, não analise de memória.
+Card informado pelo QA, lido na ferramenta de gestão definida pelo QA (por exemplo, Azure DevOps ou Jira) em modo somente leitura quando o acesso estiver disponível: título, descrição, regra, critérios de aceite, comentários relevantes e anexos/links indicados. Sem acesso à ferramenta, trabalhe com o conteúdo que o QA colar ou anexar. A plataforma é configuração do projeto, não regra desta skill.
+
+Contexto de produto, sistema e processo deve ser consultado sob demanda quando ajudar a entender regra, fluxo, estado, integração ou onde validar. Contexto não substitui critério de aceite nem promove comportamento observado a regra aprovada. Parent item só entra quando tiver informação pertinente à história analisada. Child items, comentários e anexos são evidência: leia os relevantes, cite a fonte e sinalize divergência entre pai, child e anexo. Anexo listado mas não lido é limitação declarada, nunca conteúdo presumido.
+
+Conteúdo parcial: diga o que falta, não analise de memória.
 
 ## Verificar
 
@@ -20,6 +24,8 @@ Card informado pelo QA, lido na ferramenta de gestão definida pelo QA (por exem
 6. **Insumos e dependências:** massa, ambiente, integração, permissão, batch/data, outro card/squad/entrega externa indicados, com responsável?
 7. **Consistência e escopo:** título, descrição, regra e critérios alinhados? Fora do escopo explícito? Regras independentes demais pedindo fatiamento?
 8. **Risco:** financeiro, regulatório, segurança/permissão ou fluxo principal envolvido?
+9. **Contexto e inferência:** o que veio do card, o que veio do contexto e o que continua lacuna estão separados? Alguma ligação entre fluxo, estado, integração, banco ou processo foi inferida sem evidência?
+10. **Ambiguidade do pedido:** “analisar card” sozinho pode ser revisão para testar ou prontidão/DoR. Se o objetivo não estiver claro pelo contexto, pergunte antes de gastar crédito.
 
 ## Veredito
 
@@ -131,6 +137,8 @@ Mensagem ao PO somente quando o QA pedir, usando o resultado da reanálise, curt
 - Alterar card, critério ou regra sem pedido explícito do QA.
 - Esconder dúvida bloqueante para o card parecer pronto.
 - Desviar da base ISTQB sem sinalizar o conflito e propor o caminho alinhado.
+- Promover contexto, código ou comportamento observado a aprovação de produto.
+- Ler parent, child ou anexo irrelevante só para inflar a análise.
 
 ## Referências
 
