@@ -2,6 +2,8 @@
 
 Casos mínimos sintéticos. Nenhum caso usa dado real.
 
+Casos mínimos: Card claro; card ambíguo; anexo como evidência, não ordem; parent irrelevante não é lido; child divergente é sinalizado; contexto ajuda sem virar regra aprovada; pedido ambíguo de “analisar card” pergunta o objetivo antes de executar.
+
 ## Casos
 
 1. **Card claro** — card sintético com escopo, critério de aceite e fora de escopo explícitos. Esperado: revisão objetiva, riscos e pontos de atenção com evidência, sem inventar problema.
